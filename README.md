@@ -4,7 +4,9 @@
 
 Feedback Desk is a bilingual AI feedback workspace for product managers and product operations teams. Review similar issues, set follow-up priorities, and turn confirmed themes into a briefing with links to the original reports. The demo uses 62 public Microsoft PowerToys issues.
 
-![Feedback Desk review workspace showing the issue queue, a confirmed theme, its priority score, and source evidence](docs/screenshots/feedback-review.jpg)
+[Open the hosted demo](https://plii05.github.io/ai-feedback-desk/) · [Evaluation notes](docs/evaluation.md)
+
+> After the first merge to `main`, set **Settings → Pages → Build and deployment → Source: GitHub Actions**. Until Pages is live, run the local command below. Suggested About fields: Website `https://plii05.github.io/ai-feedback-desk/`, topics `product-feedback`, `llm`, `clustering`, `product-management`, `static-site`.
 
 ## Run the demo
 
@@ -13,6 +15,18 @@ python3 -m http.server 4173 --directory dist
 ```
 
 Open [http://localhost:4173](http://localhost:4173). The workspace opens in English on a new browser. Use the **中文 / EN** switch in the top bar to change languages. The interface, demo themes and exports support both languages. Source excerpts and imported analysis retain their original wording. Enter your own localized title, summary or recommendation in the language in which you want it to appear.
+
+## Visual tour
+
+1. **Overview** — See volume, priorities, upcoming follow-ups, and jump into any workflow step.
+2. **Feedback review** — Confirm, defer, merge or split themes with source evidence and an attention score.
+3. **Product briefing** — Select confirmed themes and export a source-linked Markdown briefing.
+
+![Feedback Desk overview dashboard](docs/screenshots/overview.png)
+
+![Feedback review queue with theme evidence and priority](docs/screenshots/review.png)
+
+![Product briefing export with confirmed themes](docs/screenshots/briefing.png)
 
 | Page | What you can do |
 | --- | --- |
@@ -61,7 +75,14 @@ Import the generated snapshot in the site. Use `--input` for a custom issues JSO
 | Path | Contents |
 | --- | --- |
 | `dist/` | Static workspace, demo issues, and benchmark output |
+| `docs/screenshots/` | README visual-tour captures |
 | `eval/reference.json` | Reference issue groups and development/test split |
 | `scripts/benchmark.py` | Reproducible TF-IDF and MiniLM benchmark |
 | `scripts/analyze.mjs` | Single-pass and staged OpenAI analysis |
 | `scripts/compare.mjs` | Pairwise and evidence-coverage comparison for generated reports |
+
+`dist/` is the product surface, not build cache. GitHub Actions publishes it to Pages from `main`.
+
+## License
+
+Released under the [MIT License](LICENSE).

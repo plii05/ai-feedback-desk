@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Node ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Require packaged workbench
+        run: |
+          test -f dist/index.html
+          test -f dist/app.js
+          test -f dist/data/issues.json
+          test -f dist/data/workspace.json
+          test -f docs/screenshots/overview.png
+      - name: Syntax-check scripts and modules
+        run: |
+          node --check scripts/analyze.mjs
+          node --check scripts/compare.mjs
+          node --check scripts/make-demo.mjs
+          node --check dist/app.js
+          node --check dist/dashboard.js
+          node --check dist/workspace.js
+      - name: Serve static demo
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
+          echo $! > /tmp/feedback-ci.pid
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4173/ >/dev/null && break
+            sleep 0.2
+          done
+          curl -fsS http://127.0.0.1:4173/ | grep -q 'Feedback Desk'
+          curl -fsS http://127.0.0.1:4173/app.js | head -c 20 >/dev/null
+          curl -fsS http://127.0.0.1:4173/data/issues.json | python3 -c 'import json,sys; data=json.load(sys.stdin); assert len(data)>=1'
+          kill $(cat /tmp/feedback-ci.pid)
