@@ -4,6 +4,10 @@
 
 Feedback Desk 帮助产品经理和产品运营从一批公开反馈中确认本周值得跟进的问题。审核人可以检查模型建议、点回原始 Issue、修改主题和优先级，再导出带证据的产品周报。
 
+[打开 GitHub Pages 演示](https://plii05.github.io/ai-feedback-desk/) · [评测说明](docs/evaluation.zh-CN.md)
+
+> 合并到 `main` 后，在 **Settings → Pages → Build and deployment** 将 Source 设为 **GitHub Actions**。启用前可用下方本地命令。建议在 About 填写 Website `https://plii05.github.io/ai-feedback-desk/`，topics：`product-feedback`、`llm`、`clustering`、`product-management`、`static-site`。
+
 ## 三分钟体验
 
 项目使用蓝灰界面，由静态网站和可选的分析脚本组成。本地预览只需 Python 3，也可以使用任意静态 HTTP 服务托管 `dist/`。
@@ -13,6 +17,18 @@ python3 -m http.server 4173 --directory dist
 ```
 
 打开 [http://localhost:4173](http://localhost:4173)。右上角可在中文和英文之间切换，语言偏好会保存在当前浏览器。演示主题和周报支持两种语言。Issue 引文及导入的分析文本保留原文。你也可以在主题编辑页为两种语言分别填写标题、概述和建议动作。
+
+## 界面导览
+
+1. **总览**：查看反馈量、优先级、即将跟进事项，并直接进入任一流程。
+2. **反馈审核**：确认 / 搁置主题，合并或拆分，核对原文证据与热度分。
+3. **产品周报**：勾选已确认主题，导出带原帖链接的 Markdown。
+
+![总览页](docs/screenshots/overview.png)
+
+![反馈审核队列与证据](docs/screenshots/review.png)
+
+![产品周报导出](docs/screenshots/briefing.png)
 
 1. **收集反馈。** 通过「导入反馈」上传 CSV 或 JSON，先核对文件和记录预览。CSV 要有 `id` 和 `title` 两列，可选填 `excerpt`、`date`、`url`、`area`、`likes` 和 `comments`。界面提供 CSV 模板及工作区备份。追加导入会跳过重复项和冲突编号，保留当前审核与跟进记录。
 2. **审核分流。** 按待审核、已确认、已搁置、已完成切换队列，也可按模块和优先级筛选。打开主题核对原文，编辑负责人、日期和备注后作出决定。修改主题文案或归并关系会把它送回待审核。
@@ -82,8 +98,15 @@ node scripts/compare.mjs baseline.json structured.json
 | 路径 | 用途 |
 | --- | --- |
 | `dist/` | 双语工作区、反馈导入、审核、周报、评估和公开快照 |
+| `docs/screenshots/` | README 界面导览截图 |
 | `eval/reference.json` | 62 条反馈的参考主题与开发／测试划分 |
 | `scripts/benchmark.py` | TF-IDF 与 MiniLM 匹配评估 |
 | `scripts/analyze.mjs` | OpenAI 单轮与分步分析 |
 | `scripts/compare.mjs` | 对比生成快照的成对归并质量与引用覆盖 |
 | `docs/evaluation.md` | 方法、错例与人工审核记录口径 |
+
+`dist/` 是可运行工作台本身，不是构建缓存。GitHub Actions 会从 `main` 发布到 Pages。
+
+## 许可
+
+本项目以 [MIT License](LICENSE) 发布。
