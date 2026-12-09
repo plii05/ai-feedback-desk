@@ -10,6 +10,12 @@ Feedback Desk is a bilingual AI feedback workspace for product managers and prod
 
 [Live API pilot: grouping quality, coverage, cost and failure examples](docs/live-feedback-pilot.md)
 
+Recompute the published coverage, pair counts and F1 offline from the repository root:
+
+```bash
+npm run evaluate:pilot
+```
+
 ## Run the demo
 
 ```bash

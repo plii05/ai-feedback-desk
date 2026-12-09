@@ -6,7 +6,8 @@
   "scripts": {
     "demo": "node scripts/make-demo.mjs",
     "analyze": "node scripts/analyze.mjs",
-    "serve": "python3 -m http.server 4173 --bind 0.0.0.0 --directory dist"
+    "serve": "python3 -m http.server 4173 --bind 0.0.0.0 --directory dist",
+    "evaluate:pilot": "node scripts/compare.mjs --shared eval/pilot/baseline.json eval/pilot/structured.json"
   },
   "engines": {
     "node": ">=20"

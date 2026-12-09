@@ -14,3 +14,9 @@ PowerRename failed verbatim evidence validation for the single pass. Both PowerR
 - The single-pass summary of the time-zone request is supported by its quoted issue excerpt. The staged Command Palette summary had valid verbatim evidence, yet combined issues needing different verification steps. Verbatim coverage alone cannot establish claim support.
 
 The pilot favors single-pass suggestions for human review on this snapshot. The partial coverage, single reference reviewer, single final run and area batching limit generalization. See the [whole-batch attempt](https://github.com/plii05/ai-feedback-desk/actions/runs/48275269938), [initial area-batched attempt](https://github.com/plii05/ai-feedback-desk/actions/runs/48275893971) and [final run with downloadable artifacts](https://github.com/plii05/ai-feedback-desk/actions/runs/48276624154).
+
+## Reproduce the comparison offline
+
+Run `npm run evaluate:pilot` from the repository root with Node.js 20 or newer. The two snapshots in `eval/pilot/` are the original accepted outputs from the final run linked above. The command reads the reference labels and recomputes the metrics without dependencies, network access or an API key.
+
+Coverage uses all held-out IDs. Pair scores use the intersection of accepted IDs and include every predicted pair on that intersection, including cross-area errors if present. The within-area pair count describes the dataset. Topic and quotation counts describe each complete accepted output. For fresh artifacts, run `node scripts/compare.mjs --shared results/baseline.json results/structured.json`.

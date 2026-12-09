@@ -35,6 +35,17 @@ jobs:
           node --check dist/app.js
           node --check dist/dashboard.js
           node --check dist/workspace.js
+      - name: Reproduce published pilot metrics offline
+        run: |
+          npm run --silent evaluate:pilot > "$RUNNER_TEMP/pilot.json"
+          node --input-type=commonjs <<'JS'
+          const assert = require('node:assert/strict');
+          const report = require(process.env.RUNNER_TEMP + '/pilot.json');
+          const {testIssues, sharedIssues, withinAreaPairs, referenceMatchPairs} = report;
+          assert.deepEqual([testIssues, sharedIssues, withinAreaPairs, referenceMatchPairs], [44, 32, 76, 12]);
+          const scores = report.methods.map(m => [m.validIssues, m.correctMatchPairs, m.falseMergePairs, m.missedMatchPairs, m.f1]);
+          assert.deepEqual(scores, [[40, 10, 0, 2, 20/22], [32, 11, 21, 1, 0.5]]);
+          JS
       - name: Serve static demo
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &

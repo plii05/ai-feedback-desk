@@ -42,11 +42,7 @@ jobs:
           done
           test "$failed" -eq 0
           set -o pipefail
-          if jq -e 'length == 0' results/baseline.json.failures.json >/dev/null && jq -e 'length == 0' results/structured.json.failures.json >/dev/null; then
-            node scripts/compare.mjs results/baseline.json results/structured.json | tee results/comparison.json
-          else
-            echo 'Partial coverage: compare only shared validated areas, and report rejected areas separately.'
-          fi
+          node scripts/compare.mjs --shared results/baseline.json results/structured.json | tee results/comparison.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

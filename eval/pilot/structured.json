@@ -1,0 +1,873 @@
+{
+  "issues": [
+    {
+      "id": "52368",
+      "url": "https://github.com/microsoft/PowerToys/issues/52368",
+      "date": "2026-11-26",
+      "title": "Calculator extension is bad at non standard US regional formatting (Extra 0s + Formatting issues)",
+      "excerpt": "0. My system locale is set to en-US 1. Windows Settings > Time & language > Language & region > Number Set Decimal symbol to anything that is not '.', use ',' for this example. 2. Open…",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52364",
+      "url": "https://github.com/microsoft/PowerToys/issues/52364",
+      "date": "2026-11-25",
+      "title": "Powertoys/Fancyzones wont open",
+      "excerpt": "Open powertoys, shows up on taskbar but wont open up.",
+      "area": "PowerToys",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52361",
+      "url": "https://github.com/microsoft/PowerToys/issues/52361",
+      "date": "2026-11-25",
+      "title": "[CursorHide] Pointer stays hidden after PowerToys is force-closed, until you type again",
+      "excerpt": "1. Turn on CursorHide. 2. Type in Notepad so that the pointer is hidden. 3. While it is hidden, force-close `PowerToys.exe` and `PowerToys.AutoHideCursor.exe` at the same time, for example…",
+      "area": "CursorHide",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52357",
+      "url": "https://github.com/microsoft/PowerToys/issues/52357",
+      "date": "2026-11-25",
+      "title": "Fancy Zones - Virtual Desktop association broken with latest release",
+      "excerpt": "When you go back to the first virtual desktop, the layout has changed to the second virtual desktop's layout.",
+      "area": "FancyZones",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52336",
+      "url": "https://github.com/microsoft/PowerToys/issues/52336",
+      "date": "2026-11-24",
+      "title": "Fancy Zones no longer persists settings",
+      "excerpt": "I use multi-monitors and multi-desktops. It used to be that FZ retained my layout but I've noticed recently that when I start PowerToys and snap my windows, the layout it shows are the…",
+      "area": "FancyZones",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "52316",
+      "url": "https://github.com/microsoft/PowerToys/issues/52316",
+      "date": "2026-11-23",
+      "title": "Command Palette Clock - Display Time Zone for Custom Clocks",
+      "excerpt": "It would be useful to have either the title or subtitle be able to display the timezone code (AEWT) or the custom clock name (Perth) that I've set for it - perhaps even both!",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 2
+    },
+    {
+      "id": "52308",
+      "url": "https://github.com/microsoft/PowerToys/issues/52308",
+      "date": "2026-11-23",
+      "title": "[Peek Utility] Add Support for .3mf Files",
+      "excerpt": "Add support for .3mf file type.",
+      "area": "Peek",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52289",
+      "url": "https://github.com/microsoft/PowerToys/issues/52289",
+      "date": "2026-11-23",
+      "title": "3MF Thumbnail Preview Support",
+      "excerpt": "This has been suggested in the past, however the reason stated it wouldn't be added was that having 3D viewer installed would provide thumbnail support for .3mf files. This software however…",
+      "area": "Explorer Add-ons",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52282",
+      "url": "https://github.com/microsoft/PowerToys/issues/52282",
+      "date": "2026-11-22",
+      "title": "CmdPal shows Gigabytes of \"writes\" even when not used",
+      "excerpt": "CmdPal is showing over 7 GB of \"data writes\" even when idle (not used) on a PC that has been running for a few days: Any reason CmdPal should be writing ? It was up 7.7GB on Nov 19th, 3…",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 6
+    },
+    {
+      "id": "52259",
+      "url": "https://github.com/microsoft/PowerToys/issues/52259",
+      "date": "2026-11-21",
+      "title": "command pallete dock lifts off the bottom edge of the screen",
+      "excerpt": "Command palette's dock often lifts off the bottom edge of the screen. I'm not completely sure about the triggers, but it is often triggered when the PC wakes up from sleep or exiting from…",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52253",
+      "url": "https://github.com/microsoft/PowerToys/issues/52253",
+      "date": "2026-11-20",
+      "title": "Problem with FancyZones in multidesktop in W11 26300.10075",
+      "excerpt": "I have different layout for each desktop, but now there is same layout in all desktops.",
+      "area": "FancyZones",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "52229",
+      "url": "https://github.com/microsoft/PowerToys/issues/52229",
+      "date": "2026-11-19",
+      "title": "FancyZones: Not changing layouts per virtual desktop",
+      "excerpt": "Open FancyZones editor Select a layout Close the editor Switch to a different virtual desktop Open FancyZones editor Select a different layout Close the editor Return to the first virtual…",
+      "area": "FancyZones",
+      "likes": 3,
+      "comments": 3
+    },
+    {
+      "id": "52228",
+      "url": "https://github.com/microsoft/PowerToys/issues/52228",
+      "date": "2026-11-19",
+      "title": "Slider Brightness not reapplied to monitor on wake from auto screen off",
+      "excerpt": "1. Set \"Turn off screen after\" setting in Windows setting to any time (say 3mins) 2. The screen auto-turns off from the above-mentioned setting after 3mins 3. When the screen wakes up, it…",
+      "area": "PowerDisplay",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52217",
+      "url": "https://github.com/microsoft/PowerToys/issues/52217",
+      "date": "2026-11-18",
+      "title": "CmdPal window completely empty",
+      "excerpt": "Command Palette seems to crash after installation. I was updating drivers at the time so this could be at least partially the cause. The CmdPal log file from the bug report:",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52204",
+      "url": "https://github.com/microsoft/PowerToys/issues/52204",
+      "date": "2026-11-18",
+      "title": "Powertoys doesn't open, only shows up in tray as a icon",
+      "excerpt": "I installed and tried to start the application",
+      "area": "PowerToys",
+      "likes": 0,
+      "comments": 6
+    },
+    {
+      "id": "52185",
+      "url": "https://github.com/microsoft/PowerToys/issues/52185",
+      "date": "2026-11-17",
+      "title": "[FancyZones] At logon a display with a 0x0 work area is skipped (\"Layout initialization: invalid work area\") and only recovers on a later display change",
+      "excerpt": "Three active displays, each with its own saved layout: | Display | Monitor id | Resolution | Scaling | Active layout | | --- | --- | --- | --- | --- | | `\\\\.\\DISPLAY1` | CSW1445 | 2880x1800…",
+      "area": "FancyZones",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52178",
+      "url": "https://github.com/microsoft/PowerToys/issues/52178",
+      "date": "2026-11-16",
+      "title": "CursorHide hides mouse cursor when going to lock view (control + alt + del).",
+      "excerpt": "enable CursorHide, go to lock view using control + alt + del. This should still show the mouse cursor (selection of options is possible with keys but not intuitive). Also, CursorHide is not…",
+      "area": "CursorHide",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "52157",
+      "url": "https://github.com/microsoft/PowerToys/issues/52157",
+      "date": "2026-11-15",
+      "title": "Command Palette Dock is currently an empty bar on the top of my screen",
+      "excerpt": "Activating Command Palette Dock on my computer just give me an empty bar at the top of my screen for some reason",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 2
+    },
+    {
+      "id": "52149",
+      "url": "https://github.com/microsoft/PowerToys/issues/52149",
+      "date": "2026-11-15",
+      "title": "CursorHide bug",
+      "excerpt": "CursorHide hides the mouse pointer on a UAC prompt. Turn on CursorHide and trigger a UAC prompt.",
+      "area": "CursorHide",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "52142",
+      "url": "https://github.com/microsoft/PowerToys/issues/52142",
+      "date": "2026-11-14",
+      "title": "Power Display finds no displays",
+      "excerpt": "No displays are found (I'm using two Samsung S90 TVs over HDMI). Compatibility mode doesn't change anything. BTW The FOSS app Candle Tray does work in the way I would expect Power Display…",
+      "area": "PowerDisplay",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52127",
+      "url": "https://github.com/microsoft/PowerToys/issues/52127",
+      "date": "2026-11-13",
+      "title": "PowerDisplay doesn't find my monitor (KVM switch)",
+      "excerpt": "No monitor at all is found, even with max comp mode. Windows finds it, and it's on, I'm staring at it right now: I really want to adjust the brightness easily.",
+      "area": "PowerDisplay",
+      "likes": 0,
+      "comments": 10
+    },
+    {
+      "id": "52067",
+      "url": "https://github.com/microsoft/PowerToys/issues/52067",
+      "date": "2026-11-11",
+      "title": "[Peek] Regression: Home view opens blank preview with endless spinner and \"Search in Microsoft Store\" (0.102.3101.0)",
+      "excerpt": "1. Open Windows File Explorer and go to Home. 2. Select a PDF listed there (observed with a locally stored, Dropbox-managed PDF of approximately 755 KiB). 3. Invoke Peek using its…",
+      "area": "Peek",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52056",
+      "url": "https://github.com/microsoft/PowerToys/issues/52056",
+      "date": "2026-11-11",
+      "title": "CursorHide doesn't show cursor when switching to app running as administrator",
+      "excerpt": "Open an app as a regular user, eg VS Code Open an app as an administrator, eg Terminal With focus on the regular user app (VS Code), move the mouse so it is showing Press alt-tab and switch…",
+      "area": "CursorHide",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "52049",
+      "url": "https://github.com/microsoft/PowerToys/issues/52049",
+      "date": "2026-11-10",
+      "title": "PowerToys UI fails to launch (runs in background only) despite all troubleshooting steps",
+      "excerpt": "Microsoft PowerToys runs in the background (visible in Task Manager / System Tray) but the main Settings UI never opens or shows on screen.",
+      "area": "PowerToys",
+      "likes": 0,
+      "comments": 18
+    },
+    {
+      "id": "52047",
+      "url": "https://github.com/microsoft/PowerToys/issues/52047",
+      "date": "2026-11-10",
+      "title": "[Peek] Window flashes black when opening",
+      "excerpt": "1. Select a folder in Explorer and open with Peek (through shortcut). 2. Close Peek. 3. Select another folder or file and open with Peek.",
+      "area": "Peek",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52046",
+      "url": "https://github.com/microsoft/PowerToys/issues/52046",
+      "date": "2026-11-10",
+      "title": "[Peek] Previous file's content flashes briefly when opening a new preview",
+      "excerpt": "1. Select a text file (e.g. `a.txt`) in Explorer and open with Peek (through shortcut). 2. Close Peek. 3. Select another text file (e.g. `b.txt`) and open with Peek.",
+      "area": "Peek",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "52030",
+      "url": "https://github.com/microsoft/PowerToys/issues/52030",
+      "date": "2026-11-09",
+      "title": "CursorHide causes cursor to permanently disappear on login screen",
+      "excerpt": "I have been using and enjoying the new CursorHide utility, and I have had no issues while actively logged in, but I've noticed that on one of my machines the cursor disappears when I lock…",
+      "area": "CursorHide",
+      "likes": 0,
+      "comments": 3
+    },
+    {
+      "id": "52011",
+      "url": "https://github.com/microsoft/PowerToys/issues/52011",
+      "date": "2026-11-09",
+      "title": "Can’t open the main page normally.",
+      "excerpt": "Neither double‑clicking the taskbar tray icon nor right‑clicking to open the settings page works.",
+      "area": "PowerToys",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "51999",
+      "url": "https://github.com/microsoft/PowerToys/issues/51999",
+      "date": "2026-11-08",
+      "title": "当我的计算机从休眠中唤醒后，FancyZones 中 “将新创建的窗口移动到上一个已知区域” 的选项不起作用了",
+      "excerpt": "我使用 FancyZones 来固定我的 PuTTY 窗口。正常 PuTTY 都能所设置的区域中启动，但是如果计算机是从休眠状态中醒来，就没办法固定了，只能注销用户再登录，或者打开 FancyZones 的编辑器再关掉，它才能正常工作。",
+      "area": "FancyZones",
+      "likes": 0,
+      "comments": 1
+    },
+    {
+      "id": "51978",
+      "url": "https://github.com/microsoft/PowerToys/issues/51978",
+      "date": "2026-11-07",
+      "title": "[Command Palette] Dock disappears after external monitor connection and monitor identification changes",
+      "excerpt": "1. Start Microsoft PowerToys on a laptop with its built-in display configured as the primary monitor. 2. Open Command Palette settings and navigate to Dock (Preview). 3. Enable the Dock on…",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "51908",
+      "url": "https://github.com/microsoft/PowerToys/issues/51908",
+      "date": "2026-11-04",
+      "title": "CmdPal: 2-letter pinyin initials never match Chinese-named apps (short-query app filter)",
+      "excerpt": "On a zh-CN Windows install, CmdPal's pinyin matching is auto-enabled (`PinyinFuzzyMatcherOptions` defaults to `PinyinMode.AutoSimplifiedChineseUi`; there is no user-facing toggle —…",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "51906",
+      "url": "https://github.com/microsoft/PowerToys/issues/51906",
+      "date": "2026-11-04",
+      "title": "[Bug][CmdPal]: 2-letter pinyin initials never match Chinese-named apps (short-query app filter)",
+      "excerpt": "On a zh-CN Windows install, CmdPal's pinyin matching is auto-enabled (`PinyinFuzzyMatcherOptions` defaults to `PinyinMode.AutoSimplifiedChineseUi`; there is no user-facing toggle —…",
+      "area": "Command Palette",
+      "likes": 0,
+      "comments": 1
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic-1",
+      "issueIds": [
+        "52368",
+        "52316",
+        "52282",
+        "52259",
+        "52217",
+        "52157",
+        "51978"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "命令面板多项功能和表现问题",
+      "summary": "命令面板存在多个问题，包括计算器扩展对非标准美国区域格式支持不佳、Dock显示异常（如顶栏空白或底部漂移）、仪表盘显示异常（写入流量异常）、窗口崩溃以及外接显示器连接后Dock消失等问题，影响用户正常使用。",
+      "action": "复现修改系统区域设置情况下计算器扩展显示错误；验证Dock激活后的显示状态及其在睡眠唤醒或多显示器环境下的稳定性；监测命令面板的磁盘写入逻辑合理性；确认命令面板进程稳定性，避免崩溃。",
+      "area": "Command Palette",
+      "citations": [
+        {
+          "issueId": "52368",
+          "quote": "Calculator extension is bad at non standard US regional formatting (Extra 0s + Formatting issues)"
+        },
+        {
+          "issueId": "52157",
+          "quote": "Activating Command Palette Dock on my computer just give me an empty bar at the top of my screen for some reason"
+        },
+        {
+          "issueId": "52259",
+          "quote": "Command palette's dock often lifts off the bottom edge of the screen."
+        },
+        {
+          "issueId": "52282",
+          "quote": "CmdPal is showing over 7 GB of \"data writes\" even when idle (not used)"
+        },
+        {
+          "issueId": "52217",
+          "quote": "Command Palette seems to crash after installation."
+        },
+        {
+          "issueId": "51978",
+          "quote": "Dock disappears after external monitor connection and monitor identification changes"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [
+        [
+          "51978",
+          "52157",
+          "52217",
+          "52259",
+          "52282",
+          "52316",
+          "52368"
+        ]
+      ],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-2",
+      "issueIds": [
+        "51908",
+        "51906"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "命令面板拼音匹配功能缺陷",
+      "summary": "命令面板内置的拼音首字母匹配功能在简体中文环境下不能正常匹配中文应用，且此功能无用户可调节的开关，导致中文用户体验受限。",
+      "action": "验证简体中文系统环境中，使用2字母拼音首字母搜索中文应用时的匹配效果；评估增加功能开关的可行性以供用户选择开启或关闭此功能。",
+      "area": "Command Palette",
+      "citations": [
+        {
+          "issueId": "51908",
+          "quote": "2-letter pinyin initials never match Chinese-named apps (short-query app filter)"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [
+        [
+          "51906",
+          "51908"
+        ]
+      ],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-3",
+      "issueIds": [
+        "52364",
+        "52204",
+        "52049",
+        "52011"
+      ],
+      "priority": "P1",
+      "stage": "pending",
+      "verified": false,
+      "title": "PowerToys 主界面无法打开问题",
+      "summary": "用户反映 PowerToys 程序可以在任务栏或系统托盘显示图标，但主界面无法正常打开或显示，导致无法使用其设置页面和功能。",
+      "action": "验证 PowerToys 是否能在多种环境下正常打开主界面，包括双击托盘图标和右键菜单操作，排查后台运行但界面未弹出的情况，收集更多日志信息以定位问题。",
+      "area": "PowerToys",
+      "citations": [
+        {
+          "issueId": "52364",
+          "quote": "Open powertoys, shows up on taskbar but wont open up."
+        },
+        {
+          "issueId": "52204",
+          "quote": "Powertoys doesn't open, only shows up in tray as a icon"
+        },
+        {
+          "issueId": "52049",
+          "quote": "Microsoft PowerToys runs in the background (visible in Task Manager / System Tray) but the main Settings UI never opens or shows on screen."
+        },
+        {
+          "issueId": "52011",
+          "quote": "Neither double‑clicking the taskbar tray icon nor right‑clicking to open the settings page works."
+        }
+      ],
+      "localized": {},
+      "modelGroups": [
+        [
+          "52011",
+          "52049",
+          "52204",
+          "52364"
+        ]
+      ],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-4",
+      "issueIds": [
+        "52361"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "CursorHide 组件退出异常导致鼠标指针状态异常",
+      "summary": "在开启 CursorHide 功能且鼠标指针隐藏后，强制关闭 PowerToys 相关进程会导致鼠标指针持续隐藏，直到用户再次输入文字才能恢复。此问题影响用户对鼠标指针状态的控制，存在体验阻断风险。",
+      "action": "复现并检测在开启 CursorHide 且鼠标隐藏状态下，强制结束 `PowerToys.exe` 和 `PowerToys.AutoHideCursor.exe` 进程后，鼠标指针是否持续隐藏且用户需要再次输入文字方能恢复。",
+      "area": "CursorHide",
+      "citations": [
+        {
+          "issueId": "52361",
+          "quote": "Pointer stays hidden after PowerToys is force-closed, until you type again"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-5",
+      "issueIds": [
+        "52178",
+        "52030"
+      ],
+      "priority": "P1",
+      "stage": "pending",
+      "verified": false,
+      "title": "CursorHide 在系统界面（锁屏、登录）鼠标指针显示异常问题",
+      "summary": "CursorHide 会在进入锁定视图（Ctrl+Alt+Del）或登录屏幕时隐藏鼠标指针，导致无法正常用鼠标操作界面，影响系统正常交互和用户体验。",
+      "action": "验证在启用 CursorHide 后，按 Ctrl+Alt+Del 进入锁定界面，及机器登录屏幕，鼠标指针是否异常隐藏。",
+      "area": "CursorHide",
+      "citations": [
+        {
+          "issueId": "52178",
+          "quote": "CursorHide hides mouse cursor when going to lock view (control + alt + del)."
+        },
+        {
+          "issueId": "52030",
+          "quote": "CursorHide causes cursor to permanently disappear on login screen"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [
+        [
+          "52030",
+          "52178"
+        ]
+      ],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-6",
+      "issueIds": [
+        "52149"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "CursorHide 在提升权限界面导致鼠标指针隐藏",
+      "summary": "CursorHide 功能会在弹出 UAC 提升权限提示时隐藏鼠标指针，影响用户操作此安全关键界面的直观反馈，可能带来安全与可用性风险。",
+      "action": "测试开启 CursorHide 后触发 UAC 提示，观察鼠标指针是否异常隐藏。",
+      "area": "CursorHide",
+      "citations": [
+        {
+          "issueId": "52149",
+          "quote": "CursorHide hides the mouse pointer on a UAC prompt."
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-7",
+      "issueIds": [
+        "52056"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "切换到管理员权限应用时 CursorHide 导致鼠标指针隐藏",
+      "summary": "当用户从普通权限应用切换到管理员权限运行的应用时，CursorHide 导致鼠标指针无法显示，影响用户操作流畅性和体验。",
+      "action": "启用 CursorHide，打开普通权限和管理员权限的不同应用，切换焦点时验证鼠标指针显示情况。",
+      "area": "CursorHide",
+      "citations": [
+        {
+          "issueId": "52056",
+          "quote": "CursorHide doesn't show cursor when switching to app running as administrator"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-8",
+      "issueIds": [
+        "52357",
+        "52253",
+        "52229"
+      ],
+      "priority": "P1",
+      "stage": "pending",
+      "verified": false,
+      "title": "多桌面布局关联功能失效",
+      "summary": "最新版本中，FancyZones 无法正确区分和应用不同虚拟桌面的布局。当切换回第一个虚拟桌面时，布局错误地变成了第二个虚拟桌面的布局，导致各虚拟桌面均显示相同的布局。",
+      "action": "验证不同虚拟桌面之间切换时，布局是否能保持独立且不被覆盖，尤其在最新版本环境下测试多桌面布局的保存与应用。",
+      "area": "FancyZones",
+      "citations": [
+        {
+          "issueId": "52357",
+          "quote": "When you go back to the first virtual desktop, the layout has changed to the second virtual desktop's layout."
+        },
+        {
+          "issueId": "52253",
+          "quote": "I have different layout for each desktop, but now there is same layout in all desktops."
+        },
+        {
+          "issueId": "52229",
+          "quote": "Open FancyZones editor Select a layout Close the editor Switch to a different virtual desktop Open FancyZones editor Select a different layout Close the editor Return to the first virtual…"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [
+        [
+          "52229",
+          "52253",
+          "52357"
+        ]
+      ],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-9",
+      "issueIds": [
+        "52336"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "布局设置无法持久保存",
+      "summary": "在多显示器和多桌面的使用场景中，FancyZones 近期版本无法保留用户之前设置的布局，重启 PowerToys 后布局回到初始状态，影响用户体验。",
+      "action": "针对多显示器多桌面环境，重启程序后验证FancyZones布局设置是否仍然有效，检测设置持久化机制的稳定性。",
+      "area": "FancyZones",
+      "citations": [
+        {
+          "issueId": "52336",
+          "quote": "It used to be that FZ retained my layout but I've noticed recently that when I start PowerToys and snap my windows, the layout it shows are the…"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-10",
+      "issueIds": [
+        "52185"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "登录时显示器工作区异常导致布局初始化失败",
+      "summary": "登录时某些显示器工作区被识别为0x0，导致该显示器的布局初始化被跳过，只能通过后续显示器变化才恢复，可能影响多显示器用户的初次布局加载。",
+      "action": "观察登录流程中各个显示器的工作区识别情况，特别是是否存在0x0工作区的问题，并验证后续显示器变更是否能正确恢复布局。",
+      "area": "FancyZones",
+      "citations": [
+        {
+          "issueId": "52185",
+          "quote": "At logon a display with a 0x0 work area is skipped (\"Layout initialization: invalid work area\") and only recovers on a later display change"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-11",
+      "issueIds": [
+        "51999"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "休眠唤醒后窗体自动布局失效",
+      "summary": "计算机从休眠状态唤醒后，FancyZones 的“将新创建的窗口移动到上一个已知区域”功能失效，导致窗口无法自动定位到预设区域，需要注销或重启编辑器才能恢复。",
+      "action": "测试系统从休眠唤醒后的区域自动分配功能，确认是否出现失效，尝试不同应用及操作以复现该问题。",
+      "area": "FancyZones",
+      "citations": [
+        {
+          "issueId": "51999",
+          "quote": "FancyZones 中 “将新创建的窗口移动到上一个已知区域” 的选项不起作用了"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-12",
+      "issueIds": [
+        "52308"
+      ],
+      "priority": "P3",
+      "stage": "pending",
+      "verified": false,
+      "title": "Peek工具支持新文件类型的需求",
+      "summary": "用户希望Peek工具增加对.3mf文件类型的支持，目前此文件类型尚未被Peek预览所支持。",
+      "action": "验证Peek是否支持.3mf文件的预览，若不支持则评估开发支持此类型的优先级与工作量。",
+      "area": "Peek",
+      "citations": [
+        {
+          "issueId": "52308",
+          "quote": "Add support for .3mf file type."
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-13",
+      "issueIds": [
+        "52067"
+      ],
+      "priority": "P1",
+      "stage": "pending",
+      "verified": false,
+      "title": "Peek在Home视图打开时出现卡顿和空白预览问题",
+      "summary": "用户反馈在Peek工具的Home视图中，尝试打开PDF文件时遇到无限加载的状态，并显示“Search in Microsoft Store”，导致无法正常预览文件。",
+      "action": "复现Home视图打开PDF文件时出现的无限spinner问题，并调试导致空白预览和提示出现的原因，修复后验证恢复正常预览。",
+      "area": "Peek",
+      "citations": [
+        {
+          "issueId": "52067",
+          "quote": "Home view opens blank preview with endless spinner and \"Search in Microsoft Store\""
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-14",
+      "issueIds": [
+        "52047"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "Peek打开窗口时短暂黑屏闪烁问题",
+      "summary": "用户反馈在使用Peek打开文件夹时，窗口会出现短暂的黑屏闪烁情况，影响用户体验。",
+      "action": "测试Peek打开不同文件夹时是否存在黑屏闪烁现象，分析渲染或刷新流程，尝试优化消除闪烁。",
+      "area": "Peek",
+      "citations": [
+        {
+          "issueId": "52047",
+          "quote": "Window flashes black when opening"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-15",
+      "issueIds": [
+        "52046"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "Peek切换文件预览时显示前一个文件内容闪烁",
+      "summary": "用户在使用Peek切换文本文件预览时，会短暂看到前一个文件内容，造成预览窗口闪烁视觉问题。",
+      "action": "验证切换文本文件时预览内容展示流程，定位闪烁的渲染机制，进行优化以避免显示前一个文件的内容。",
+      "area": "Peek",
+      "citations": [
+        {
+          "issueId": "52046",
+          "quote": "Previous file's content flashes briefly when opening a new preview"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-16",
+      "issueIds": [
+        "52289"
+      ],
+      "priority": "P3",
+      "stage": "pending",
+      "verified": false,
+      "title": "3MF 文件缩略图预览功能缺失",
+      "summary": "用户希望 PowerToys 支持 3MF 文件的缩略图预览，目前官方理由为安装 3D Viewer 软件可提供该功能，但用户仍提出需求。",
+      "action": "验证在未安装 3D Viewer 软件的情况下，PowerToys 是否能支持 3MF 文件的缩略图预览，以及该功能的用户需求强度。",
+      "area": "Explorer Add-ons",
+      "citations": [
+        {
+          "issueId": "52289",
+          "quote": "This has been suggested in the past, however the reason stated it wouldn't be added was that having 3D viewer installed would provide thumbnail support for .3mf files."
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-17",
+      "issueIds": [
+        "52228"
+      ],
+      "priority": "P2",
+      "stage": "pending",
+      "verified": false,
+      "title": "自动屏幕关闭后亮度调节未恢复问题",
+      "summary": "当Windows设置中启用“Turn off screen after”并自动关闭显示屏后，唤醒屏幕时PowerToys的Slider Brightness未能重新应用到显示器上，导致亮度未恢复正常。",
+      "action": "验证在启用自动屏幕关闭后，唤醒屏幕时亮度滑块是否正确重新应用亮度设置。",
+      "area": "PowerDisplay",
+      "citations": [
+        {
+          "issueId": "52228",
+          "quote": "Slider Brightness not reapplied to monitor on wake from auto screen off"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-18",
+      "issueIds": [
+        "52142"
+      ],
+      "priority": "P1",
+      "stage": "pending",
+      "verified": false,
+      "title": "PowerDisplay无法检测到连接的显示器",
+      "summary": "用户报告PowerDisplay未能识别任何连接的显示器，包括连到系统的两台三星S90电视，使用兼容模式无效，但其他同类开源工具如Candle Tray可以正常工作，显示出PowerDisplay在某些硬件兼容性方面存在问题。",
+      "action": "排查PowerDisplay的显示器检测机制，重点验证兼容模式下对不同品牌显示设备的支持情况，重现用户环境进行测试。",
+      "area": "PowerDisplay",
+      "citations": [
+        {
+          "issueId": "52142",
+          "quote": "No displays are found (I'm using two Samsung S90 TVs over HDMI)"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    },
+    {
+      "id": "topic-19",
+      "issueIds": [
+        "52127"
+      ],
+      "priority": "P1",
+      "stage": "pending",
+      "verified": false,
+      "title": "通过KVM切换器连接的显示器无法被PowerDisplay识别",
+      "summary": "用户报告在使用KVM切换器时，PowerDisplay无法识别显示器，但Windows系统本身能检测到显示器并正常显示，用户希望能方便地调整亮度，显示PowerDisplay在多显示器和切换环境中的兼容性存在不足。",
+      "action": "模拟KVM切换器的使用场景，验证PowerDisplay在该环境下对显示器的检测和亮度调节功能是否正常。",
+      "area": "PowerDisplay",
+      "citations": [
+        {
+          "issueId": "52127",
+          "quote": "PowerDisplay doesn't find my monitor (KVM switch)"
+        }
+      ],
+      "localized": {},
+      "modelGroups": [],
+      "owner": "",
+      "followUp": "",
+      "notes": ""
+    }
+  ],
+  "source": "模型分析 · gpt-4.1-mini-2025-04-14 · structured"
+}
