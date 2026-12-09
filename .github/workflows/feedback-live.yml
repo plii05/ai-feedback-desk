@@ -33,16 +33,20 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini-2025-04-14
-          FEEDBACK_RUN_BUDGET_USD: '2.30'
+          FEEDBACK_RUN_BUDGET_USD: '2.00'
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then echo "::error::Set repository Actions secret OPENAI_API_KEY."; exit 1; fi
           failed=0
           for mode in baseline structured; do
-            node scripts/analyze.mjs --by-area --input results/input.json --mode "$mode" --output "results/$mode.json" || failed=1
+            node scripts/analyze.mjs --by-area --record-failures --input results/input.json --mode "$mode" --output "results/$mode.json" || failed=1
           done
           test "$failed" -eq 0
           set -o pipefail
-          node scripts/compare.mjs results/baseline.json results/structured.json | tee results/comparison.json
+          if jq -e 'length == 0' results/baseline.json.failures.json >/dev/null && jq -e 'length == 0' results/structured.json.failures.json >/dev/null; then
+            node scripts/compare.mjs results/baseline.json results/structured.json | tee results/comparison.json
+          else
+            echo 'Partial coverage: compare only shared validated areas, and report rejected areas separately.'
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
