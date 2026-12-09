@@ -8,6 +8,8 @@ Feedback Desk is a bilingual AI feedback workspace for product managers and prod
 
 > After the first merge to `main`, set **Settings → Pages → Build and deployment → Source: GitHub Actions**. Until Pages is live, run the local command below. Suggested About fields: Website `https://plii05.github.io/ai-feedback-desk/`, topics `product-feedback`, `llm`, `clustering`, `product-management`, `static-site`.
 
+[Live API pilot: grouping quality, coverage, cost and failure examples](docs/live-feedback-pilot.md)
+
 ## Run the demo
 
 ```bash
