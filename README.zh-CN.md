@@ -4,7 +4,7 @@
 
 Feedback Desk 帮助产品经理和产品运营从一批公开反馈中确认本周值得跟进的问题。审核人可以检查模型建议、点回原始 Issue、修改主题和优先级，再导出带证据的产品周报。
 
-[打开 GitHub Pages 演示](https://plii05.github.io/ai-feedback-desk/) · [评测说明](docs/evaluation.zh-CN.md)
+[打开 GitHub Pages 演示](https://plii05.github.io/ai-feedback-desk/) · [评测说明](docs/evaluation.zh-CN.md) · [中文项目案例](docs/case-study.zh-CN.md)
 
 ### 三分钟走完一次审核
 

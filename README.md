@@ -4,7 +4,7 @@
 
 Feedback Desk is a bilingual AI feedback workspace for product managers and product operations teams. Review similar issues, set follow-up priorities, and turn confirmed themes into a briefing with links to the original reports. The demo uses 62 public Microsoft PowerToys issues.
 
-[Open the hosted demo](https://plii05.github.io/ai-feedback-desk/) · [Evaluation notes](docs/evaluation.md)
+[Open the hosted demo](https://plii05.github.io/ai-feedback-desk/) · [Evaluation notes](docs/evaluation.md) · [Project case study (中文)](docs/case-study.zh-CN.md)
 
 ### Try the review workflow in three minutes
 
