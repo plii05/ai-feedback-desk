@@ -5,6 +5,7 @@ import {normalizeWorkspace} from '../dist/workspace.js';
 const args = parseArgs({
   options: {
     mode: {type: 'string', default: 'structured'},
+    'record-failures': {type: 'boolean', default: false},
     'by-area': {type: 'boolean', default: false},
     input: {type: 'string', default: 'dist/data/issues.json'},
     output: {type: 'string', default: 'analysis.json'},
@@ -176,12 +177,20 @@ async function main() {
   let result;
   if (args['by-area']) {
     const topics = [];
+    const failures = [];
     for (const area of new Set(issues.map(issue => issue.area))) {
       const batch = issues.filter(issue => issue.area === area);
-      const analysis = await analyzeBatch(batch, source);
-      topics.push(...analysis.topics);
+      try {
+        const analysis = await analyzeBatch(batch, source);
+        topics.push(...analysis.topics);
+      } catch (error) {
+        if (!args['record-failures'] || !/引用|编号|分组|主题/.test(error.message)) throw error;
+        failures.push({area, ids: batch.map(issue => issue.id), reason: error.message});
+      }
     }
-    result = normalizeWorkspace({issues, topics: addIds(topics), source});
+    if (args['record-failures']) await writeFile(args.output + '.failures.json', JSON.stringify(failures, null, 2));
+    const included = new Set(topics.flatMap(topic => topic.issueIds));
+    result = normalizeWorkspace({issues: issues.filter(issue => included.has(issue.id)), topics: addIds(topics), source});
   } else {
     result = await analyzeBatch(issues, source);
   }
