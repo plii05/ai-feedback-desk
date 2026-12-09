@@ -5,6 +5,7 @@ import {normalizeWorkspace} from '../dist/workspace.js';
 const args = parseArgs({
   options: {
     mode: {type: 'string', default: 'structured'},
+    'by-area': {type: 'boolean', default: false},
     input: {type: 'string', default: 'dist/data/issues.json'},
     output: {type: 'string', default: 'analysis.json'},
     model: {type: 'string', default: process.env.OPENAI_MODEL || 'gpt-4.1-mini'},
@@ -147,6 +148,17 @@ async function structured(issues) {
   return topics;
 }
 
+async function analyzeBatch(issues, source) {
+  return args.mode === 'structured'
+    ? normalizeWorkspace({issues, topics: addIds(await structured(issues)), source})
+    : await checked(async (correction = '') => {
+      const {topics} = await ask(report, `一次生成完整的产品反馈分析，共 ${issues.length} 条。先按顺序核对所有编号，单条反馈也必须有主题。${mergeInstruction}${summaryInstruction} ${correction}`, issues);
+      assertPartition(issues.map(issue => issue.id), topics);
+      enforceCitations(topics);
+      return normalizeWorkspace({issues, topics: addIds(topics), source});
+    });
+}
+
 async function main() {
   if (!process.env.OPENAI_API_KEY) throw new Error('请在本地环境变量中设置 OPENAI_API_KEY。');
   if (!['structured', 'baseline'].includes(args.mode)) throw new Error('mode 须为 structured 或 baseline。');
@@ -161,14 +173,18 @@ async function main() {
     topics: input.map((issue, index) => ({id: `input-${index}`, title: issue.title, issueIds: [issue.id], priority: 'P3'})),
   });
   const source = `模型分析 · ${args.model} · ${args.mode}`;
-  const result = args.mode === 'structured'
-    ? normalizeWorkspace({issues, topics: addIds(await structured(issues)), source})
-    : await checked(async (correction = '') => {
-      const {topics} = await ask(report, `一次生成完整的产品反馈分析，共 ${issues.length} 条。先按顺序核对所有编号，单条反馈也必须有主题。${mergeInstruction}${summaryInstruction} ${correction}`, issues);
-      assertPartition(issues.map(issue => issue.id), topics);
-      enforceCitations(topics);
-      return normalizeWorkspace({issues, topics: addIds(topics), source});
-    });
+  let result;
+  if (args['by-area']) {
+    const topics = [];
+    for (const area of new Set(issues.map(issue => issue.area))) {
+      const batch = issues.filter(issue => issue.area === area);
+      const analysis = await analyzeBatch(batch, source);
+      topics.push(...analysis.topics);
+    }
+    result = normalizeWorkspace({issues, topics: addIds(topics), source});
+  } else {
+    result = await analyzeBatch(issues, source);
+  }
   await writeFile(args.output, JSON.stringify(result, null, 2) + '\n');
   console.log(`已分析 ${issues.length} 条反馈，${result.topics.length} 个主题写入 ${args.output}`);
 }
