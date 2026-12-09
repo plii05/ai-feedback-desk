@@ -58,3 +58,16 @@ jobs:
           curl -fsS http://127.0.0.1:4173/app.js | head -c 20 >/dev/null
           curl -fsS http://127.0.0.1:4173/data/issues.json | python3 -c 'import json,sys; data=json.load(sys.stdin); assert len(data)>=1'
           kill $(cat /tmp/feedback-ci.pid)
+
+  browser:
+    name: Review and export in Chrome
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test driver
+        run: python -m pip install playwright==1.56.0
+      - name: Verify English and Chinese brief downloads
+        run: python tests/review_export_browser.py
