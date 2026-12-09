@@ -6,7 +6,11 @@ Feedback Desk is a bilingual AI feedback workspace for product managers and prod
 
 [Open the hosted demo](https://plii05.github.io/ai-feedback-desk/) · [Evaluation notes](docs/evaluation.md)
 
-> After the first merge to `main`, set **Settings → Pages → Build and deployment → Source: GitHub Actions**. Until Pages is live, run the local command below. Suggested About fields: Website `https://plii05.github.io/ai-feedback-desk/`, topics `product-feedback`, `llm`, `clustering`, `product-management`, `static-site`.
+### Try the review workflow in three minutes
+
+1. Open [Model evaluation](https://plii05.github.io/ai-feedback-desk/#evaluation) and expand **False merge · Disk writes and clock time zones**. Open the two source issues to see why they need separate follow-up.
+2. Open [Feedback review](https://plii05.github.io/ai-feedback-desk/#review). To practice a split in the demo, select the PowerToys settings theme, split issue **#52364** into its own theme, then confirm the remaining settings theme.
+3. Open [Product briefing](https://plii05.github.io/ai-feedback-desk/#report), select the confirmed settings theme and choose **Download Markdown**. The briefing links to **#52204** and leaves out the issue you split off.
 
 [Live API pilot: grouping quality, coverage, cost and failure examples](docs/live-feedback-pilot.md)
 
