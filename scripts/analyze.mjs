@@ -78,7 +78,7 @@ function assertPartition(expected, groups) {
   const actual = groups.flatMap(group => group.issueIds);
   const unique = new Set(actual);
   if (actual.length !== expected.length || unique.size !== expected.length || expected.some(id => !unique.has(id))) {
-    throw new Error('模型分组有缺失、重复或未知的反馈编号。');
+    throw new Error(`模型分组编号须完整且互斥。缺失：${expected.filter(id => !unique.has(id)).join(', ')}。重复或未知：${actual.filter((id, i) => !expected.includes(id) || actual.indexOf(id) !== i).join(', ')}。`);
   }
 }
 
@@ -87,7 +87,7 @@ async function checked(attempt) {
     return await attempt();
   } catch (error) {
     if (!/编号|引用|分组/.test(error.message)) throw error;
-    return attempt();
+    return attempt(error.message);
   }
 }
 
@@ -163,8 +163,9 @@ async function main() {
   const source = `模型分析 · ${args.model} · ${args.mode}`;
   const result = args.mode === 'structured'
     ? normalizeWorkspace({issues, topics: addIds(await structured(issues)), source})
-    : await checked(async () => {
-      const {topics} = await ask(report, `一次生成完整的产品反馈分析，覆盖每条反馈。${mergeInstruction}${summaryInstruction}`, issues);
+    : await checked(async (correction = '') => {
+      const {topics} = await ask(report, `一次生成完整的产品反馈分析，共 ${issues.length} 条。先按顺序核对所有编号，单条反馈也必须有主题。${mergeInstruction}${summaryInstruction} ${correction}`, issues);
+      assertPartition(issues.map(issue => issue.id), topics);
       enforceCitations(topics);
       return normalizeWorkspace({issues, topics: addIds(topics), source});
     });
