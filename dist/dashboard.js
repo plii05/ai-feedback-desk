@@ -149,6 +149,32 @@ function correctionPanel(counts,t) {
     ${button('source-issues',t('exportSourceIssues'),'secondary')}</div></div></section>`;
 }
 
+function livePilot(issueById, t) {
+  const rows = [
+    ['pilotSingle', '40 / 44', 10, 0, 2, '90.9%', '$0.01414'],
+    ['pilotStaged', '32 / 44', 11, 21, 1, '50.0%', '$0.02169'],
+  ];
+  const columns = ['method', 'pilotCoverage', 'pilotCorrect', 'falseMerge', 'missedMatch', 'f1', 'pilotCost'];
+  const examples = [
+    ['pilotDockTitle', 'pilotDockNote', ['52282', '52316']],
+    ['pilotCursorTitle', 'pilotCursorNote', ['52030', '52178']],
+  ];
+  return `<section class="panel eval-panel" id="live-pilot">
+    <div class="panel-head"><h2>${t('pilotTitle')}</h2></div>
+    <div class="panel-body">
+      <p>${t('pilotScope')}</p>
+      <div class="table-wrap"><table class="simple-table" aria-label="${t('pilotTitle')}">
+        <thead><tr>${columns.map(key => `<th scope="col">${t(key)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(([method, ...values]) => `<tr><th scope="row">${t(method)}</th>${values.map(value => `<td>${value}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+      <p class="method-note">${t('pilotDenominator')}</p>
+      <div class="error-grid">${examples.map(([title, note, ids]) => `<details class="error-card"><summary><strong>${t(title)}</strong></summary>
+        <p>${t(note)}</p><p>${ids.map(id => sourceLink(issueById.get(id), t)).join('　')}</p></details>`).join('')}</div>
+      <p><strong>${t('pilotDecision')}</strong></p>
+      <a href="https://github.com/plii05/ai-feedback-desk/blob/main/docs/live-feedback-pilot.md" target="_blank" rel="noopener noreferrer">${t('pilotReport')} ↗</a>
+    </div></section>`;
+}
+
 export function evaluation({benchmark, issues, errorKind, t, archiveAvailable, threshold, correctionCounts}) {
   const fields = [['precision','precision'], ['recall','recall'], ['f1','f1'], ['averagePrecision','averagePrecision']];
   const numbers = benchmark.models.map(model => `<tr><th scope="row">${html(model.name)}</th><td>${model.threshold.toFixed(2)}</td>${fields.map(([key]) => `<td>${pct(model[key])}</td>`).join('')}<td>${model.falsePositives}</td><td>${model.falseNegatives}</td></tr>`).join('');
@@ -158,7 +184,8 @@ export function evaluation({benchmark, issues, errorKind, t, archiveAvailable, t
   const issueById = new Map(issues.map(item => [item.id,item]));
   const parameters = {total:benchmark.issues,dev:benchmark.devIssues,test:benchmark.testIssues,positive:benchmark.pairs.test.positive};
   return heading(t('evaluation'), t('evalIntro'), archiveAvailable ? `<a class="button primary" href="./ai-feedback-desk.zip" download>${t('zip')} <span aria-hidden="true">↓</span></a>` : '') +
-    `<section class="panel eval-panel"><div class="panel-head"><h2>${t('pairRanking')}</h2><span class="list-total">${t('testPairs',{count:benchmark.pairs.test.total})}</span></div>
+    `${livePilot(issueById, t)}
+    <section class="panel eval-panel"><div class="panel-head"><h2>${t('pairRanking')}</h2><span class="list-total">${t('testPairs',{count:benchmark.pairs.test.total})}</span></div>
     <div class="panel-body"><div class="model-legend">${benchmark.models.map(model => `<span><i class="${model.name === 'MiniLM' ? 'semantic' : 'lexical'}"></i>${html(model.name)}</span>`).join('')}</div>
     <div class="model-grid">${fields.map(([key,label]) => `<section class="model-metric"><h3>${t(label)}</h3>${benchmark.models.map(model =>
       `<div class="model-bar" title="${html(model.name)} ${pct(model[key])}" aria-label="${html(model.name)} ${pct(model[key])}"><span class="model-track"><i class="${model.name === 'MiniLM' ? 'semantic' : 'lexical'}" style="width:${model[key]*100}%"></i></span><strong>${pct(model[key])}</strong></div>`).join('')}</section>`).join('')}</div>
@@ -171,6 +198,5 @@ export function evaluation({benchmark, issues, errorKind, t, archiveAvailable, t
       `<button type="button" data-action="error-type" data-id="${value}" aria-pressed="${errorKind === value}">${t(label)}</button>`).join('')}</div>
     <div class="error-grid">${filtered.map(example => `<article class="error-card"><h3>${t(labels[example.kind])} <span class="chip ai">${t('similarity',{score:example.score.toFixed(2)})}</span></h3>
     <p>${[example.first,example.second].map(id => sourceLink(issueById.get(id),t)).join('　')}</p><p>${t(note(example))}</p></article>`).join('')}</div></div></section>
-    ${correctionPanel(correctionCounts,t)}
-    <section class="panel eval-panel"><div class="panel-head"><h2>${t('generativeAnalysis')}</h2></div><div class="panel-body"><p>${t('generativeNote')}</p></div></section>`;
+    ${correctionPanel(correctionCounts,t)}`;
 }
