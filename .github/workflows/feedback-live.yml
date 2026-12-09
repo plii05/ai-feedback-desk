@@ -1,0 +1,54 @@
+name: Feedback live comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [feedback-live-pilot]
+    paths: ['.github/workflows/feedback-live.yml']
+permissions:
+  contents: read
+concurrency:
+  group: feedback-live-pilot
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Select held-out issues without reference labels
+        run: |
+          mkdir -p results
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const load = path => JSON.parse(fs.readFileSync(path));
+          const ids = new Set(load('eval/reference.json').filter(g => g.split === 'test').flatMap(g => g.ids.map(String)));
+          const issues = load('dist/data/issues.json').filter(i => ids.has(String(i.id)));
+          if (ids.size !== 44 || issues.length !== 44 || new Set(issues.map(i => i.id)).size !== 44) throw Error('Unexpected snapshot');
+          fs.writeFileSync('results/input.json', JSON.stringify(issues));
+          JS
+      - name: Run both methods and score held-out pairs
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-4.1-mini-2025-04-14
+          FEEDBACK_RUN_BUDGET_USD: '2.00'
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then echo "::error::Set repository Actions secret OPENAI_API_KEY."; exit 1; fi
+          failed=0
+          for mode in baseline structured; do
+            node scripts/analyze.mjs --by-area --record-failures --input results/input.json --mode "$mode" --output "results/$mode.json" || failed=1
+          done
+          test "$failed" -eq 0
+          set -o pipefail
+          if jq -e 'length == 0' results/baseline.json.failures.json >/dev/null && jq -e 'length == 0' results/structured.json.failures.json >/dev/null; then
+            node scripts/compare.mjs results/baseline.json results/structured.json | tee results/comparison.json
+          else
+            echo 'Partial coverage: compare only shared validated areas, and report rejected areas separately.'
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feedback-comparison
+          path: results/

@@ -8,6 +8,8 @@ Feedback Desk 帮助产品经理和产品运营从一批公开反馈中确认本
 
 > 合并到 `main` 后，在 **Settings → Pages → Build and deployment** 将 Source 设为 **GitHub Actions**。启用前可用下方本地命令。建议在 About 填写 Website `https://plii05.github.io/ai-feedback-desk/`，topics：`product-feedback`、`llm`、`clustering`、`product-management`、`static-site`。
 
+[真实 API 对照实验：分组质量、覆盖率、费用与失败案例](docs/live-feedback-pilot.md)
+
 ## 三分钟体验
 
 项目使用蓝灰界面，由静态网站和可选的分析脚本组成。本地预览只需 Python 3，也可以使用任意静态 HTTP 服务托管 `dist/`。
