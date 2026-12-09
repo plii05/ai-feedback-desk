@@ -6,7 +6,11 @@ Feedback Desk 帮助产品经理和产品运营从一批公开反馈中确认本
 
 [打开 GitHub Pages 演示](https://plii05.github.io/ai-feedback-desk/) · [评测说明](docs/evaluation.zh-CN.md)
 
-> 合并到 `main` 后，在 **Settings → Pages → Build and deployment** 将 Source 设为 **GitHub Actions**。启用前可用下方本地命令。建议在 About 填写 Website `https://plii05.github.io/ai-feedback-desk/`，topics：`product-feedback`、`llm`、`clustering`、`product-management`、`static-site`。
+### 三分钟走完一次审核
+
+1. 打开[模型评估](https://plii05.github.io/ai-feedback-desk/#evaluation)，切换到中文，展开「误合并 · 磁盘写入与时钟时区」。点开两条原始 Issue，看看为什么它们需要分别跟进。
+2. 打开[反馈审核](https://plii05.github.io/ai-feedback-desk/#review)，用演示数据练习拆分。选中 PowerToys 设置窗口主题，在 **#52364** 旁点击「拆为单独主题」并确认，再对剩余的设置窗口主题点击「确认主题」。
+3. 打开[产品周报](https://plii05.github.io/ai-feedback-desk/#report)，勾选刚确认的主题，点击「下载 Markdown」。在文件中可以找到 **#52204** 的原帖链接，拆出去的 **#52364** 已从该主题移除。
 
 [真实 API 对照实验：分组质量、覆盖率、费用与失败案例](docs/live-feedback-pilot.md)
 
@@ -16,7 +20,7 @@ Feedback Desk 帮助产品经理和产品运营从一批公开反馈中确认本
 npm run evaluate:pilot
 ```
 
-## 三分钟体验
+## 本地预览
 
 项目使用蓝灰界面，由静态网站和可选的分析脚本组成。本地预览只需 Python 3，也可以使用任意静态 HTTP 服务托管 `dist/`。
 
